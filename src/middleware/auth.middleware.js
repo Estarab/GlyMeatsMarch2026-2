@@ -54,7 +54,10 @@ export const adminOnly = (req, res, next) => {
     }
 
     // ✅ allow BOTH admin and superadmin
-    if (!["admin", "superadmin"].includes(req.user.role)) {
+    // if (!["admin", "superadmin"].includes(req.user.role)) {
+    const allowedRoles = ["admin", "superadmin", "superadmin2"];
+
+if (!allowedRoles.includes(req.user.role)) {
       return res.status(403).json({
         message: "Access denied. Admin privileges required.",
       });
@@ -80,7 +83,8 @@ export const superAdminOnly = (req, res, next) => {
       });
     }
 
-    if (req.user.role !== "superadmin") {
+    // if (req.user.role !== "superadmin") {
+    if (!["superadmin", "superadmin2"].includes(req.user.role)) {
       return res.status(403).json({
         message: "Access denied. Superadmin only.",
       });
